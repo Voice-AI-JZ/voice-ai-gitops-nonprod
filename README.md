@@ -7,14 +7,14 @@ change production.
 
 | Repository | Role |
 |---|---|
-| [voice-ai-app](https://github.com/Voice-AI-JZ/voice-ai-app) | application, Helm chart, CI and release (publishes releases to dev here), **operator documentation** |
+| [voice-ai-application](https://github.com/Voice-AI-JZ/voice-ai-application) | application, Helm chart, CI and release (publishes releases to dev here), **operator documentation** |
 | [voice-ai-infrastructure](https://github.com/Voice-AI-JZ/voice-ai-infrastructure) | AWS infrastructure (Terraform), including Argo CD |
 | **voice-ai-gitops-nonprod** (this one) | dev, qa, staging |
 | [voice-ai-gitops-prod](https://github.com/Voice-AI-JZ/voice-ai-gitops-prod) | production |
 
-Setup and the whole flow: [setup guide](https://github.com/Voice-AI-JZ/voice-ai-app/blob/main/docs/aws/setup-guide.md),
-[Argo CD](https://github.com/Voice-AI-JZ/voice-ai-app/blob/main/docs/aws/argocd.md),
-[CI/CD](https://github.com/Voice-AI-JZ/voice-ai-app/blob/main/docs/aws/ci-cd.md).
+Setup and the whole flow: [setup guide](https://github.com/Voice-AI-JZ/voice-ai-application/blob/main/docs/aws/setup-guide.md),
+[Argo CD](https://github.com/Voice-AI-JZ/voice-ai-application/blob/main/docs/aws/argocd.md),
+[CI/CD](https://github.com/Voice-AI-JZ/voice-ai-application/blob/main/docs/aws/ci-cd.md).
 
 ```
 releases/<release-id>/release.json   immutable manifest: commit, image digests, chart identity, build run
@@ -43,7 +43,7 @@ migrations, PostSync smoke test) succeeded and the application is Healthy.
 
 ## Setup (once)
 1. Protect `main` (pull requests, required check *validate*, CODEOWNERS review; allow the GitOps bot App to push to
-   `main` for dev deployments only — [github.md](https://github.com/Voice-AI-JZ/voice-ai-app/blob/main/docs/aws/github.md)).
+   `main` for dev deployments only — [github.md](https://github.com/Voice-AI-JZ/voice-ai-application/blob/main/docs/aws/github.md)).
 2. Fill `environments/*/values.yaml` from the Terraform outputs.
 3. On the non-prod admin host: `bootstrap/apply.sh https://github.com/<owner>/voice-ai-gitops-nonprod.git`.
 4. GitHub environments `promote-qa`, `promote-staging`: variable `GITOPS_APP_ID`, secret `GITOPS_APP_PRIVATE_KEY`.
