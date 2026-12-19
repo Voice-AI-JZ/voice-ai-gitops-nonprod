@@ -1,6 +1,6 @@
 # Human-owned configuration of the qa environment (non-secret). Values that identify your AWS resources are example
 # placeholders (account 000000000000, example.com): replace them with the outputs of
-#   terraform -chdir=infrastructure/live/nonprod/data-qa output helm_values
+#   terraform -chdir=voice-ai-infrastructure/live/nonprod/data-qa output helm_values
 # before the first sync (config.s3Bucket, ingress.certificateArn, publicHost, the CIDRs, api.forwardedAllowIps) and
 # set config.livekitUrl to the qa LiveKit project. chart/ and release.values.yaml are written by scripts/releasectl.py
 # and must not be edited here. Secrets never appear in this repository: they live in AWS Secrets Manager.

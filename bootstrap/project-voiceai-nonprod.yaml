@@ -10,7 +10,7 @@ metadata:
 spec:
   description: voiceai dev, qa and staging (non-production cluster)
   sourceRepos:
-    - https://github.com/OWNER/voiceai-gitops-nonprod.git
+    - https://github.com/OWNER/voice-ai-gitops-nonprod.git
   destinations:
     - {server: https://kubernetes.default.svc, namespace: dev}
     - {server: https://kubernetes.default.svc, namespace: qa}
