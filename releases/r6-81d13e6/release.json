@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "release": "r6-81d13e6",
+  "sequence": 6,
+  "git_sha": "81d13e63dfa29fa9cb58e79f2f394086354c58a9",
+  "chart": {
+    "name": "voiceai",
+    "version": "0.1.0-r6-81d13e6",
+    "source_revision": "81d13e63dfa29fa9cb58e79f2f394086354c58a9",
+    "source_path": "deploy/helm/voiceai",
+    "tree_sha256": "264f6725b989b03497a6f0c0c9e74035e8f5cd02bb26c3e37c61bd496a2ad5b0"
+  },
+  "images": {
+    "backend": {
+      "repository": "319920747064.dkr.ecr.ap-southeast-2.amazonaws.com/voiceai/backend",
+      "tag": "81d13e63dfa29fa9cb58e79f2f394086354c58a9",
+      "digest": "sha256:4f001ed169d821f7328f5d3a887756639cf168c119ca67bef310b47529428de1"
+    },
+    "frontend": {
+      "repository": "319920747064.dkr.ecr.ap-southeast-2.amazonaws.com/voiceai/frontend",
+      "tag": "81d13e63dfa29fa9cb58e79f2f394086354c58a9",
+      "digest": "sha256:da8b138f79b36e9baee1fbffc20c6c633560583af8b75aaa0c4fc0eaa68a35fd"
+    },
+    "alloy": {
+      "repository": "grafana/alloy",
+      "tag": "v1.23.0",
+      "digest": "sha256:b209f37fad4426ba7ce4bc9911a5b4db3d369502543558845c7d3699fd48fb74"
+    }
+  },
+  "build": {
+    "workflow_run_id": "50657744797",
+    "workflow_run_url": "https://github.com/Voice-AI-JZ/voice-ai-application/actions/runs/50657744797",
+    "created_at": "2026-12-20T17:55:59Z",
+    "ci": "passed",
+    "image_scan": "trivy: no fixable CRITICAL"
+  }
+}
