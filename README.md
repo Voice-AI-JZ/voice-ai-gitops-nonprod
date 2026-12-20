@@ -24,7 +24,8 @@ environments/<env>/chart/            = releases/<deployed release>/chart   (writ
 environments/<env>/release.values.yaml  release id + digests             (written by releasectl)
 environments/<env>/HISTORY.md        deployment history (git log is the authoritative record)
 verifications/<env>/<release>.json   evidence that a release synced and passed its smoke test in <env>
-bootstrap/                           AppProject, locked default project, Applications (applied by an admin)
+bootstrap/*.yaml                     AppProjects, locked default project, root Application (applied by an admin)
+bootstrap/applications/              one Application per environment (synced from main by the root Application)
 scripts/releasectl.py, verification.py, validate.sh
 ```
 
@@ -45,7 +46,8 @@ migrations, PostSync smoke test) succeeded and the application is Healthy.
 1. Protect `main` (pull requests, required check *validate*, CODEOWNERS review; allow the GitOps bot App to push to
    `main` for dev deployments only — [github.md](https://github.com/Voice-AI-JZ/voice-ai-application/blob/main/docs/aws/github.md)).
 2. Fill `environments/*/values.yaml` from the Terraform outputs.
-3. On the non-prod admin host: `bootstrap/apply.sh https://github.com/<owner>/voice-ai-gitops-nonprod.git`.
+3. On the non-prod admin host: `bootstrap/apply.sh` (again whenever a `bootstrap/*.yaml` file changes;
+   `bootstrap/applications/` is synced by the root Application).
 4. GitHub environments `promote-qa`, `promote-staging`: variable `GITOPS_APP_ID`, secret `GITOPS_APP_PRIVATE_KEY`.
 
 ## Validate locally

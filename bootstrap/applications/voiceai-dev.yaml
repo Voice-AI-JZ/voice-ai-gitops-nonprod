@@ -12,7 +12,7 @@ metadata:
 spec:
   project: voiceai-nonprod
   source:
-    repoURL: https://github.com/OWNER/voice-ai-gitops-nonprod.git
+    repoURL: https://github.com/Voice-AI-JZ/voice-ai-gitops-nonprod.git
     targetRevision: main
     # Chart snapshot + values + generated release values of one release, changed together in one commit.
     path: environments/dev/chart
