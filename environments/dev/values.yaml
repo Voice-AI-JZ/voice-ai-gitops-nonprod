@@ -5,11 +5,11 @@
 # set config.livekitUrl to the dev LiveKit project. chart/ and release.values.yaml are written by scripts/releasectl.py
 # and must not be edited here. Secrets never appear in this repository: they live in AWS Secrets Manager.
 environment: dev
-publicHost: dev.voiceai.example.com
+publicHost: dev.nonprod.guptagu.com
 config:
-  livekitUrl: wss://voiceai-dev.livekit.cloud
+  livekitUrl: wss://voice-ai-agents-app-72w221tf.livekit.cloud
   agentName: egroup-receptionist-dev
-  s3Bucket: voiceai-dev-documents-000000000000
+  s3Bucket: voiceai-dev-documents-319920747064
 externalSecrets:
   clusterSecretStore: voiceai-dev
 api:
@@ -27,10 +27,11 @@ ingestion:
 migrations:
   seedDemoData: true
 smoke:
+  enabled: false   # until the DNS record of the first deployment exists
   checks: rollout,health,frontend,auth,websocket,telemetry,documents,call
   callLine: "+493023125100"
 ingress:
-  certificateArn: arn:aws:acm:eu-central-1:000000000000:certificate/00000000-0000-0000-0000-000000000011
+  certificateArn: arn:aws:acm:ap-southeast-2:319920747064:certificate/73aa5157-a9fa-4c82-9d3c-158478fd313f
 networkPolicy:
   albSourceCidrs: [10.10.0.0/22, 10.10.4.0/22, 10.10.8.0/22]
   probeSourceCidrs: [10.10.32.0/19, 10.10.64.0/19, 10.10.96.0/19]
