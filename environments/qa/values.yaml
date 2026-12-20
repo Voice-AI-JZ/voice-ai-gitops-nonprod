@@ -5,11 +5,11 @@
 # set config.livekitUrl to the qa LiveKit project. chart/ and release.values.yaml are written by scripts/releasectl.py
 # and must not be edited here. Secrets never appear in this repository: they live in AWS Secrets Manager.
 environment: qa
-publicHost: qa.voiceai.example.com
+publicHost: qa.nonprod.guptagu.com
 config:
-  livekitUrl: wss://voiceai-qa.livekit.cloud
+  livekitUrl: wss://voice-ai-agents-app-72w221tf.livekit.cloud
   agentName: egroup-receptionist-qa
-  s3Bucket: voiceai-qa-documents-000000000000
+  s3Bucket: voiceai-qa-documents-319920747064
 externalSecrets:
   clusterSecretStore: voiceai-qa
 api:
@@ -27,10 +27,11 @@ ingestion:
 migrations:
   seedDemoData: true
 smoke:
+  enabled: false   # until the DNS record of the first deployment exists
   checks: rollout,health,frontend,auth,websocket,telemetry,documents
   callLine: ""
 ingress:
-  certificateArn: arn:aws:acm:eu-central-1:000000000000:certificate/00000000-0000-0000-0000-000000000012
+  certificateArn: arn:aws:acm:ap-southeast-2:319920747064:certificate/3da49db5-d531-4043-9e65-c9f97f6c37ab
 networkPolicy:
   albSourceCidrs: [10.10.0.0/22, 10.10.4.0/22, 10.10.8.0/22]
   probeSourceCidrs: [10.10.32.0/19, 10.10.64.0/19, 10.10.96.0/19]

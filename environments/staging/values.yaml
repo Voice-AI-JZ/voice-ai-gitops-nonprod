@@ -5,11 +5,11 @@
 # set config.livekitUrl to the staging LiveKit project. chart/ and release.values.yaml are written by scripts/releasectl.py
 # and must not be edited here. Secrets never appear in this repository: they live in AWS Secrets Manager.
 environment: staging
-publicHost: staging.voiceai.example.com
+publicHost: staging.nonprod.guptagu.com
 config:
-  livekitUrl: wss://voiceai-staging.livekit.cloud
+  livekitUrl: wss://voice-ai-agents-app-72w221tf.livekit.cloud
   agentName: egroup-receptionist-staging
-  s3Bucket: voiceai-staging-documents-000000000000
+  s3Bucket: voiceai-staging-documents-319920747064
 externalSecrets:
   clusterSecretStore: voiceai-staging
 api:
@@ -27,10 +27,11 @@ ingestion:
 migrations:
   seedDemoData: false
 smoke:
+  enabled: false   # until the DNS record of the first deployment exists
   checks: rollout,health,frontend,auth,websocket,telemetry,documents
   callLine: ""
 ingress:
-  certificateArn: arn:aws:acm:eu-central-1:000000000000:certificate/00000000-0000-0000-0000-000000000013
+  certificateArn: arn:aws:acm:ap-southeast-2:319920747064:certificate/5506e2b0-5fc2-4389-b147-6732c639d3d2
 networkPolicy:
   albSourceCidrs: [10.10.0.0/22, 10.10.4.0/22, 10.10.8.0/22]
   probeSourceCidrs: [10.10.32.0/19, 10.10.64.0/19, 10.10.96.0/19]
