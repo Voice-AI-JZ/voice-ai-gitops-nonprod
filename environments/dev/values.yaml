@@ -27,10 +27,11 @@ ingestion:
 migrations:
   seedDemoData: true
 smoke:
+  enabled: false   # until the DNS record of the first deployment exists
   checks: rollout,health,frontend,auth,websocket,telemetry,documents,call
   callLine: "+493023125100"
 ingress:
-  certificateArn: arn:aws:acm:ap-southeast-2:319920747064:certificate/73aa5157-a9fa-4c82-9d3c-158478fd313f
+  certificateArn: arn:aws:acm:ap-southeast-2:319920747064:certificate/f00bbb45-a882-4f35-b476-48f892069c61
 networkPolicy:
   albSourceCidrs: [10.10.0.0/22, 10.10.4.0/22, 10.10.8.0/22]
   probeSourceCidrs: [10.10.32.0/19, 10.10.64.0/19, 10.10.96.0/19]
