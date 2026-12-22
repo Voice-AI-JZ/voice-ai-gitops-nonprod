@@ -8,7 +8,7 @@ environment: qa
 publicHost: qa.nonprod.guptagu.com
 config:
   livekitUrl: wss://voice-ai-agents-app-72w221tf.livekit.cloud
-  agentName: egroup-receptionist-qa
+  agentName: guptagu-receptionist-qa
   s3Bucket: voiceai-qa-documents-319920747064
 externalSecrets:
   clusterSecretStore: voiceai-qa
