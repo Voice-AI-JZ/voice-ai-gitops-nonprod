@@ -8,7 +8,7 @@ environment: dev
 publicHost: dev.nonprod.guptagu.com
 config:
   livekitUrl: wss://voice-ai-agents-app-72w221tf.livekit.cloud
-  agentName: egroup-receptionist-dev
+  agentName: guptagu-receptionist-dev
   s3Bucket: voiceai-dev-documents-319920747064
 externalSecrets:
   clusterSecretStore: voiceai-dev

@@ -8,7 +8,7 @@ environment: staging
 publicHost: staging.nonprod.guptagu.com
 config:
   livekitUrl: wss://voice-ai-agents-app-72w221tf.livekit.cloud
-  agentName: egroup-receptionist-staging
+  agentName: guptagu-receptionist-staging
   s3Bucket: voiceai-staging-documents-319920747064
 externalSecrets:
   clusterSecretStore: voiceai-staging
