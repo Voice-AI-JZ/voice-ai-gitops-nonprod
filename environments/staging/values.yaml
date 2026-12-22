@@ -27,7 +27,6 @@ ingestion:
 migrations:
   seedDemoData: false
 smoke:
-  enabled: false   # until the DNS record of the first deployment exists
   checks: rollout,health,frontend,auth,websocket,telemetry,documents
   callLine: ""
 ingress:
