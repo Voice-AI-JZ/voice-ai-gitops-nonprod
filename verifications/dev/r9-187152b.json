@@ -1,0 +1,8 @@
+{
+  "release": "r9-187152b",
+  "environment": "dev",
+  "gitops_repository": "Voice-AI-JZ/voice-ai-gitops-nonprod",
+  "gitops_commit": "2f65cab2650f857a83294365a596d22a711c4e64",
+  "status_context": "argocd/voiceai-dev",
+  "recorded_at": "2026-12-22T09:55:03Z"
+}
