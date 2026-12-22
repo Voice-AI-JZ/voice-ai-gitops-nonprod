@@ -31,7 +31,7 @@ smoke:
   checks: rollout,health,frontend,auth,websocket,telemetry,documents
   callLine: ""
 ingress:
-  certificateArn: arn:aws:acm:ap-southeast-2:319920747064:certificate/5506e2b0-5fc2-4389-b147-6732c639d3d2
+  certificateArn: arn:aws:acm:ap-southeast-2:319920747064:certificate/fad7fda6-fef7-4f4f-97a4-b78c68e7b35d
 networkPolicy:
   albSourceCidrs: [10.10.0.0/22, 10.10.4.0/22, 10.10.8.0/22]
   probeSourceCidrs: [10.10.32.0/19, 10.10.64.0/19, 10.10.96.0/19]
